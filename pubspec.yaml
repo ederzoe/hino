@@ -53,3 +53,4 @@ flutter:
   assets:    
     - assets/db/
     - assets/partituras/
+    - assets/melodias/

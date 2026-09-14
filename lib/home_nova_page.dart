@@ -103,7 +103,7 @@ class HomeNovaPageState extends State<HomeNovaPage> {
         actions: [
           IconButton(
             tooltip: 'Fale Conosco',
-            icon: const Icon(Icons.support_agent, color: Colors.blueAccent),
+            icon: Icon(Icons.support_agent, color: colorScheme.tertiary),
             onPressed: () {
               Navigator.push(
                 context,
@@ -162,7 +162,9 @@ class HomeNovaPageState extends State<HomeNovaPage> {
             leading: CircleAvatar(
               backgroundColor: Theme.of(context).colorScheme.primary,
               child: Text(hino['Id'].toString(),
-                  style: const TextStyle(color: Colors.white, fontSize: 14)),
+                  style: TextStyle(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 14)),
             ),
             title: Text(hino['Titulo'],
                 style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -183,6 +185,12 @@ class HomeNovaPageState extends State<HomeNovaPage> {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          border: Border(
+            top: BorderSide(
+              color: Theme.of(context).colorScheme.secondary,
+              width: 3,
+            ),
+          ),
           boxShadow: [
             BoxShadow(
                 color: Theme.of(context).shadowColor.withValues(alpha: 0.12),

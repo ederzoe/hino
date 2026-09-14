@@ -63,8 +63,8 @@ class _HinoPageState extends State<HinoPage> with WidgetsBindingObserver {
     final isDark =
         WidgetsBinding.instance.platformDispatcher.platformBrightness ==
             Brightness.dark;
-    fonteCor = isDark ? Colors.white : Colors.black;
-    fundoCor = isDark ? const Color(0xFF111417) : Colors.white;
+    fonteCor = isDark ? const Color(0xFFF5FAFC) : const Color(0xFF263238);
+    fundoCor = isDark ? const Color(0xFF101A1F) : const Color(0xFFFFFCF3);
   }
 
   Future<void> preferenciaCarrega() async {
