@@ -1,11 +1,11 @@
 {
-    "name": "flutter_application_sqlite",
-    "short_name": "flutter_application_sqlite",
+    "name": "Hinos",
+    "short_name": "Hinos",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#hexcode",
-    "theme_color": "#hexcode",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFCF3",
+    "theme_color": "#079ED5",
+    "description": "Hinário para leitura, pesquisa e compartilhamento de hinos.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
