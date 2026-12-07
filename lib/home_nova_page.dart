@@ -3,6 +3,7 @@ import 'package:hinos/src/hino.dart';
 import 'package:hinos/hino_page.dart';
 import 'package:hinos/lista_page.dart';
 import 'package:hinos/contato_page.dart';
+import 'package:hinos/historico_page.dart';
 
 class HomeNovaPage extends StatefulWidget {
   const HomeNovaPage({Key? key}) : super(key: key);
@@ -101,6 +102,16 @@ class HomeNovaPageState extends State<HomeNovaPage> {
         ),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: 'Histórico',
+            icon: Icon(Icons.history, color: colorScheme.tertiary),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const HistoricoPage()),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Fale Conosco',
             icon: Icon(Icons.support_agent, color: colorScheme.tertiary),

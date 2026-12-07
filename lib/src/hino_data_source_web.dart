@@ -113,6 +113,17 @@ class HinoJsonDataSource implements HinoDataSource {
     }).toList(growable: false);
   }
 
+  @override
+  Future<String?> getIdAdjacente(String id, bool proximo) async {
+    final hymns = List<Map<String, dynamic>>.from(await _hymns)
+      ..sort((a, b) => (a['Ordem'] as int).compareTo(b['Ordem'] as int));
+    final index = hymns.indexWhere((hymn) => hymn['Id'] == id);
+    if (index < 0) return null;
+    final destino = proximo ? index + 1 : index - 1;
+    if (destino < 0 || destino >= hymns.length) return null;
+    return hymns[destino]['Id'] as String;
+  }
+
   Map<String, dynamic> _searchResult(
     Map<String, dynamic> hymn, {
     String? query,

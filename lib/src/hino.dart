@@ -19,4 +19,7 @@ class DatabaseHelper {
 
   Future<List<Map<String, dynamic>>> getVersos(String id) =>
       _dataSource.getVersos(id);
+
+  Future<String?> getIdAdjacente(String id, bool proximo) =>
+      _dataSource.getIdAdjacente(id, proximo);
 }

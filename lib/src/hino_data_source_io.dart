@@ -123,6 +123,19 @@ class HinoSqliteDataSource implements HinoDataSource {
     );
   }
 
+  @override
+  Future<String?> getIdAdjacente(String id, bool proximo) async {
+    final db = await database;
+    final operador = proximo ? '>' : '<';
+    final direcao = proximo ? 'ASC' : 'DESC';
+    final resultado = await db.rawQuery(
+      'select Id from Hino where Ordem $operador (select Ordem from Hino where Id = ?) ORDER BY Ordem $direcao LIMIT 1',
+      [id],
+    );
+    if (resultado.isEmpty) return null;
+    return resultado.first['Id'] as String?;
+  }
+
   String _normalizar(String texto) {
     return removeDiacritics(texto)
         .toLowerCase()

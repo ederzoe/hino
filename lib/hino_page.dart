@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hinos/partitura_page.dart';
 import 'package:hinos/src/hino.dart';
+import 'package:hinos/src/historico_hinos.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 import 'color_picker_dialog.dart';
@@ -26,7 +27,6 @@ class _HinoPageState extends State<HinoPage> with WidgetsBindingObserver {
   final dbHelper = DatabaseHelper.instance;
   String appBarTitle = '';
   bool isWidgetVisible = true;
-  bool ehUltimoHino = false;
   String idHinoHinoAtual = '';
 
   double fonteTamanho = 24.0;
@@ -154,25 +154,17 @@ class _HinoPageState extends State<HinoPage> with WidgetsBindingObserver {
     }
   }
 
-  void avancarHino() {
-    String prefixoHino = idHinoHinoAtual.substring(0, 1);
-    String numeroHino = idHinoHinoAtual.substring(1);
-    if (prefixoHino.isNotEmpty && numeroHino.isNotEmpty) {
-      if (!ehUltimoHino) {
-        idHinoHinoAtual = prefixoHino + (int.parse(numeroHino) + 1).toString();
-        carregarHino(idHinoHinoAtual);
-      }
-    }
-  }
+  Future<void> avancarHino() => _navegarHino(true);
 
-  void retrocederHino() {
-    String prefixoHino = idHinoHinoAtual.substring(0, 1);
-    String numeroHino = idHinoHinoAtual.substring(1);
-    if (prefixoHino.isNotEmpty && numeroHino.isNotEmpty) {
-      if (int.parse(numeroHino) > 1) {
-        idHinoHinoAtual = prefixoHino + (int.parse(numeroHino) - 1).toString();
-        carregarHino(idHinoHinoAtual);
-      }
+  Future<void> retrocederHino() => _navegarHino(false);
+
+  // Navega pela ordem geral dos hinos (H -> C -> S -> Novos),
+  // pulando automaticamente números que não existem no banco.
+  Future<void> _navegarHino(bool proximo) async {
+    if (idHinoHinoAtual.isEmpty) return;
+    final id = await dbHelper.getIdAdjacente(idHinoHinoAtual, proximo);
+    if (id != null && mounted) {
+      carregarHino(id);
     }
   }
 
@@ -205,6 +197,12 @@ class _HinoPageState extends State<HinoPage> with WidgetsBindingObserver {
 
         idHinoHinoAtual = id;
       });
+
+      HistoricoHinos.registrar(
+        versos[0]['IdHino'].toString(),
+        (versos[0]['Titulo'] ?? '').toString(),
+        (versos[0]['Texto'] ?? '').toString(),
+      );
     }
   }
 

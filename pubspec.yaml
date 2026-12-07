@@ -1,7 +1,7 @@
 name: hinos
 description: "Falando e cantando entre vós."
 publish_to: 'none'
-version: 1.2.0+12
+version: 1.2.1+14
 
 environment:
   sdk: ^2.12.0
